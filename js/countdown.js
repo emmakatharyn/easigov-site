@@ -1,5 +1,5 @@
 (function () {
-  var deadline = new Date("December 15, 2026 23:59:59");
+  var deadline = new Date("January 15, 2027 23:59:59");
   var intervalId = null;
 
   function animateTick(el) {
@@ -22,7 +22,12 @@
     if (!daysEl) return;
 
     if (diff <= 0) {
-      ["countdown-days", "countdown-hours", "countdown-minutes", "countdown-seconds"].forEach(function (id) {
+      [
+        "countdown-days",
+        "countdown-hours",
+        "countdown-minutes",
+        "countdown-seconds",
+      ].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.textContent = "00";
       });
@@ -31,9 +36,18 @@
     }
 
     setVal(daysEl, Math.floor(diff / (1000 * 60 * 60 * 24)));
-    setVal(document.getElementById("countdown-hours"), Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
-    setVal(document.getElementById("countdown-minutes"), Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)));
-    setVal(document.getElementById("countdown-seconds"), Math.floor((diff % (1000 * 60)) / 1000));
+    setVal(
+      document.getElementById("countdown-hours"),
+      Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+    );
+    setVal(
+      document.getElementById("countdown-minutes"),
+      Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+    );
+    setVal(
+      document.getElementById("countdown-seconds"),
+      Math.floor((diff % (1000 * 60)) / 1000),
+    );
   }
 
   // Start the countdown automatically on page load.
